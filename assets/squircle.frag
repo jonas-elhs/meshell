@@ -1,5 +1,5 @@
 // Disclaimer: AI generated
-// qsb --qt6 -o components/squircle.frag.qsb components/squircle.frag
+// qsb --qt6 -o ./assets/squircle.frag.qsb ./assets/squircle.frag
 
 #version 440
 
