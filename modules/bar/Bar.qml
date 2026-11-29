@@ -60,8 +60,6 @@ PanelWindow {
         }
 
         BarMultiModule {
-            id: center
-
             anchors.verticalCenter: parent.verticalCenter
 
             MultiModuleComponent {
@@ -83,7 +81,6 @@ PanelWindow {
                 LockBackground {
                     styled: false
                     screen: root.screen
-                    centerBarModule: center
                 }
             }
         }

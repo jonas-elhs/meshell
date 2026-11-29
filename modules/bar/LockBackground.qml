@@ -8,23 +8,28 @@ BarModule {
     id: root
 
     required property ShellScreen screen
-    required property BarMultiModule centerBarModule
 
     leftMargin: -Config.spacing
     implicitWidth: screen.width
     implicitHeight: screen.height
     showWhenLocked: true
 
+    Component.onCompleted: {
+        mask.width = root.width;
+        mask.height = root.height;
+        wrapper.x = -root.leftMargin;
+    }
+
     Item {
-        x: -root.centerBarModule.x
+        id: wrapper
+
         width: root.width
         height: root.height
 
         ClippingRectangle {
             id: mask
 
-            width: root.centerBarModule.width
-            height: root.centerBarModule.height
+            width: ShellState.barWidth
             anchors.verticalCenter: parent.verticalCenter
 
             Image {
@@ -35,6 +40,11 @@ BarModule {
                 source: ShellState.wallpaperPath
                 fillMode: Image.PreserveAspectCrop
             }
+
+            CustomNumberBehavior on width {}
+            CustomNumberBehavior on height {}
         }
+
+        CustomNumberBehavior on x {}
     }
 }
