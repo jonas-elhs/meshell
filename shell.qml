@@ -7,7 +7,6 @@ import Quickshell.Hyprland
 import qs.io
 import qs.modules
 import qs.modules.bar
-import qs.modules.lock
 
 ShellRoot {
     id: root
