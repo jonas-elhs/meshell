@@ -9,7 +9,6 @@ BarModule {
     BarItem {
         icon: "power_settings_new"
         iconWeight: 600
-
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         onClicked: button => {
             if (button == Qt.LeftButton)

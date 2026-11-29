@@ -20,11 +20,9 @@ ShellRoot {
         function powerMenu() {
             ShellState.showPowerMenu = !ShellState.showPowerMenu;
         }
-
         function wallpaper(path: string) {
             ShellState.wallpaperPath = path;
         }
-
         function lock() {
             ShellState.locked = true;
         }
@@ -42,10 +40,8 @@ ShellRoot {
         onPressed: ipc.lock()
     }
 
-    Lockscreen {}
-
-    Background {}
-
     Bar {}
+    Lockscreen {}
+    Background {}
     BarExclusions {}
 }

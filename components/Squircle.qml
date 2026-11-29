@@ -8,7 +8,6 @@ ShaderEffect {
     property real radius: Config.borderRadius
     property real roundingPower: 4
     property real borderWidth: 0
-
     property color color: "transparent"
     property color borderColor: "transparent"
 

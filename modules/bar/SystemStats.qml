@@ -14,7 +14,6 @@ BarModule {
         icon: "memory"
         text: root.cpu
     }
-
     BarItem {
         icon: "󰢮"
         text: root.gpu

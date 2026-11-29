@@ -9,26 +9,25 @@ import qs.components
 Item {
     id: root
 
-    property string password: ""
     property bool authenticating: false
+    property string input: ""
 
-    onPasswordChanged: {
-        while (passwordDotModel.count < password.length)
-            passwordDotModel.append({});
+    onInputChanged: {
+        while (inputDotModel.count < input.length)
+            inputDotModel.append({});
 
-        while (passwordDotModel.count > password.length)
-            passwordDotModel.remove(passwordDotModel.count - 1);
+        while (inputDotModel.count > input.length)
+            inputDotModel.remove(inputDotModel.count - 1);
     }
-
     ListModel {
-        id: passwordDotModel
+        id: inputDotModel
     }
 
     PamContext {
         id: pam
 
         onCompleted: result => {
-            root.password = "";
+            root.input = "";
             root.authenticating = false;
 
             if (result == PamResult.Success) {
@@ -39,7 +38,7 @@ Item {
 
         onPamMessage: {
             if (this.responseRequired) {
-                this.respond(root.password);
+                this.respond(root.input);
             }
         }
     }
@@ -53,9 +52,9 @@ Item {
             color: "transparent"
 
             Item {
+                focus: true
                 anchors.fill: parent
 
-                focus: true
                 Keys.onPressed: event => {
                     const key = event.key;
 
@@ -66,14 +65,14 @@ Item {
                         root.authenticating = true;
                         pam.start();
                     } else if (key === Qt.Key_Escape)
-                        root.password = "";
+                        root.input = "";
                     else if (key === Qt.Key_Backspace) {
                         if (event.modifiers & Qt.ControlModifier)
-                            root.password = "";
-                        else if (passwordDotModel.count > 0)
-                            root.password = root.password.slice(0, -1);
+                            root.input = "";
+                        else if (inputDotModel.count > 0)
+                            root.input = root.input.slice(0, -1);
                     } else if (!(event.modifiers & (Qt.ControlModifier | Qt.MetaModifier | Qt.AltModifier)) && /^[\x20-\x7E]$/.test(event.text))
-                        root.password += event.text;
+                        root.input += event.text;
 
                     event.accepted = true;
                 }
@@ -83,37 +82,32 @@ Item {
                 }
 
                 Text {
-                    anchors.centerIn: parent
-
                     text: Qt.formatDateTime(CurrentTime.date, "hh:mm")
                     color: Config.foregroundColor
-                    anchors.horizontalCenter: parent.horizontalCenter
                     font.family: Config.font
-                    font.pointSize: 300
                     font.weight: Font.Bold
-                    font.letterSpacing: -20
+                    font.pointSize: 300
+                    anchors.centerIn: parent
                 }
 
                 Rectangle {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.bottom: parent.bottom
-                    anchors.bottomMargin: 200
-
+                    color: Config.backgroundColor
                     width: Math.max(dots.width, 10) + 2 * 20
                     height: 8 + 2 * 15
                     radius: width / 2
-                    color: "#242933"
+                    anchors {
+                        bottom: parent.bottom
+                        bottomMargin: 200
+                        horizontalCenter: parent.horizontalCenter
+                    }
 
                     MaterialIcon {
-                        id: icon
-
-                        anchors.centerIn: parent
-
                         icon: "lock"
                         color: Config.foregroundColor
                         weight: 600
+                        opacity: root.input == "" ? 1 : 0
                         font.pointSize: 12
-                        opacity: root.password == "" ? 1 : 0
+                        anchors.centerIn: parent
 
                         CustomNumberBehavior on opacity {}
                     }
@@ -121,24 +115,22 @@ Item {
                     ListView {
                         id: dots
 
-                        anchors.centerIn: parent
+                        model: inputDotModel
                         width: contentWidth
                         height: 8
-
                         spacing: 5
                         interactive: false
                         orientation: ListView.Horizontal
-
-                        model: passwordDotModel
+                        anchors.centerIn: parent
 
                         delegate: Rectangle {
+                            color: Config.foregroundColor
+                            scale: 0
                             width: 8
                             height: width
                             radius: width / 2
-                            color: Config.foregroundColor
-
-                            scale: 0
                             opacity: 0
+
                             Component.onCompleted: {
                                 scale = 1;
                                 opacity = 1;

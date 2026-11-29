@@ -6,7 +6,7 @@ import qs.components
 BarModule {
     id: root
 
-    adjustContentSpacing: false
+    adjustSpacing: false
     onScrolled: event => {
         if (event.angleDelta.y > 0)
             Hyprland.dispatch("hl.dsp.focus({ workspace = 'e-1' })");

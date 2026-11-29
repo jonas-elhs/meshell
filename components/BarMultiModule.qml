@@ -5,24 +5,39 @@ BarModule {
 
     default property list<MultiModuleComponent> modules: []
     readonly property MultiModuleComponent activeModule: modules.find(module => module.condition) ?? modules[0] ?? null
+    property ModuleLoader nextLoader: loader2
+    property ModuleLoader currentLoader: loader1
 
     implicitWidth: content.implicitWidth
+    spacing: currentLoader.item.spacing
+    onScrolled: event => currentLoader.item.onScrolled(event)
+    leftMargin: currentLoader.item.leftMargin
+    borderRadius: currentLoader.item.borderRadius
+    adjustSpacing: currentLoader.item.adjustSpacing
+    showWhenLocked: currentLoader.item.showWhenLocked
 
-    padding: current.item.padding
-    leftMargin: current.item.leftMargin
-    borderRadius: current.item.borderRadius
-    showWhenLocked: current.item.showWhenLocked
-    adjustContentSpacing: current.item.adjustContentSpacing
-    onScrolled: event => current.item.onScrolled(event)
+    Component.onCompleted: updateModule()
+    onActiveModuleChanged: updateModule()
+    function updateModule() {
+        currentLoader.z = 1;
+        currentLoader.scale = 0;
+        currentLoader.opacity = 0;
 
-    property ModuleLoader current: loader1
-    property ModuleLoader next: loader2
+        nextLoader.animateContentScale = root.activeModule.animateContentScale;
+        nextLoader.sourceComponent = null;
+        nextLoader.sourceComponent = root.activeModule.component;
+        nextLoader.z = 2;
+        nextLoader.scale = 1;
+        nextLoader.opacity = 1;
+
+        [currentLoader, nextLoader] = [nextLoader, currentLoader];
+    }
 
     Item {
         id: content
 
-        implicitWidth: root.current.implicitWidth
-        implicitHeight: root.current.implicitHeight
+        implicitWidth: root.currentLoader.implicitWidth
+        implicitHeight: root.currentLoader.implicitHeight
 
         ModuleLoader {
             id: loader1
@@ -33,23 +48,6 @@ BarModule {
 
         CustomNumberBehavior on implicitWidth {}
         CustomNumberBehavior on implicitHeight {}
-    }
-
-    Component.onCompleted: updateModule()
-    onActiveModuleChanged: updateModule()
-    function updateModule() {
-        current.z = 1;
-        current.scale = 0;
-        current.opacity = 0;
-
-        next.animateContentScale = root.activeModule.animateContentScale;
-        next.sourceComponent = null;
-        next.sourceComponent = root.activeModule.component;
-        next.z = 2;
-        next.scale = 1;
-        next.opacity = 1;
-
-        [current, next] = [next, current];
     }
 
     CustomNumberBehavior on x {}

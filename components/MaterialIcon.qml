@@ -1,10 +1,10 @@
 import QtQuick
 
 Text {
-    property string icon
-    property real fill: 0
     property int grade: 0
     property int weight: 10
+    property real fill: 0
+    property string icon
 
     text: icon
     font.family: "Material Symbols Rounded"

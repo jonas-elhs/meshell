@@ -11,44 +11,47 @@ PanelWindow {
     WlrLayershell.layer: ShellState.locked ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.namespace: "meshell-bar"
 
-    anchors.left: true
-    anchors.bottom: true
-    anchors.right: true
-    anchors.top: true
-
+    color: "transparent"
+    exclusionMode: ExclusionMode.Ignore
     mask: Region {
         regions: [...moduleRegions.instances]
     }
+    anchors {
+        left: true
+        bottom: true
+        right: true
+        top: true
+    }
+
     Variants {
         id: moduleRegions
+
         model: content.children
 
         Region {
             required property Item modelData
+
             item: modelData
         }
     }
-    exclusionMode: ExclusionMode.Ignore
-
-    color: "transparent"
 
     HyprlandFocusGrab {
         active: ShellState.showPowerMenu
         windows: [root]
-
         onCleared: ShellState.showPowerMenu = false
     }
 
     Item {
         id: content
 
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.bottom: parent.bottom
-
-        anchors.topMargin: Config.spacing
-        anchors.leftMargin: Config.spacing
-        anchors.bottomMargin: Config.spacing
+        anchors {
+            top: parent.top
+            left: parent.left
+            bottom: parent.bottom
+            topMargin: Config.spacing
+            leftMargin: Config.spacing
+            bottomMargin: Config.spacing
+        }
 
         Time {
             id: time
@@ -66,7 +69,6 @@ PanelWindow {
                     styled: false
                 }
             }
-
             MultiModuleComponent {
                 condition: ShellState.showPowerMenu
 
@@ -74,7 +76,6 @@ PanelWindow {
                     styled: false
                 }
             }
-
             MultiModuleComponent {
                 condition: ShellState.locked
                 animateContentScale: false
@@ -90,8 +91,10 @@ PanelWindow {
         SystemStats {
             id: system
 
-            anchors.bottom: power.top
-            anchors.bottomMargin: Config.spacing
+            anchors {
+                bottom: power.top
+                bottomMargin: Config.spacing
+            }
         }
         PowerButton {
             id: power

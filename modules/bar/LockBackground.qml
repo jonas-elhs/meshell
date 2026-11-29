@@ -11,10 +11,9 @@ BarModule {
     required property BarMultiModule centerBarModule
 
     leftMargin: -Config.spacing
-    showWhenLocked: true
-
     implicitWidth: screen.width
     implicitHeight: screen.height
+    showWhenLocked: true
 
     Item {
         x: -root.centerBarModule.x

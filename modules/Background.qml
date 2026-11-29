@@ -7,21 +7,22 @@ import qs.components
 PanelWindow {
     id: root
 
-    property Wallpaper current: wallpaper1
     property Wallpaper next: wallpaper2
+    property Wallpaper current: wallpaper1
 
     WlrLayershell.layer: WlrLayer.Background
     WlrLayershell.namespace: "meshell-background"
-
-    anchors.left: true
-    anchors.bottom: true
-    anchors.top: true
-    anchors.right: true
 
     mask: Region {}
     color: "transparent"
     screen: root.screen
     exclusionMode: ExclusionMode.Ignore
+    anchors {
+        left: true
+        bottom: true
+        top: true
+        right: true
+    }
 
     Wallpaper {
         id: wallpaper1
@@ -52,9 +53,8 @@ PanelWindow {
     component Wallpaper: Image {
         id: wallpaper
 
-        anchors.fill: parent
-
         fillMode: Image.PreserveAspectCrop
+        anchors.fill: parent
 
         CustomNumberBehavior on opacity {}
     }

@@ -18,7 +18,6 @@ BarMultiModule {
             }
         }
     }
-
     MultiModuleComponent {
         condition: root.showDate
 

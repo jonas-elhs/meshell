@@ -7,13 +7,13 @@ PanelWindow {
 
     WlrLayershell.namespace: "meshell-bar-exclusions"
 
-    implicitWidth: ShellState.barWidth
-
-    margins.left: Config.spacing
-    anchors.top: true
-    anchors.left: true
-    anchors.bottom: true
-
     mask: Region {}
     color: "transparent"
+    margins.left: Config.spacing
+    implicitWidth: ShellState.barWidth
+    anchors {
+        top: true
+        left: true
+        bottom: true
+    }
 }

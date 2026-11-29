@@ -8,9 +8,9 @@ import qs.components
 BarModule {
     id: root
 
-    implicitWidth: 120
-
     Component.onCompleted: shutdown.forceActiveFocus()
+
+    implicitWidth: 120
 
     PowerButton {
         id: suspend
@@ -67,11 +67,10 @@ BarModule {
             Quickshell.execDetached(command);
         }
 
-        onClicked: trigger()
-
         iconSize: 60
         iconColor: Config.foregroundColor
         iconWeight: 600
+        onClicked: trigger()
         focusable: true
 
         Keys.onEnterPressed: event => {
