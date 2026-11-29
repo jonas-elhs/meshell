@@ -4,10 +4,7 @@ BarModule {
     id: root
 
     default property list<MultiModuleComponent> modules: []
-
-    readonly property Component defaultModule: modules[0]?.component ?? null
-    readonly property Component conditionalModule: modules.find(module => module.condition)?.component ?? null
-    readonly property Component module: root.conditionalModule ?? root.defaultModule ?? null
+    readonly property MultiModuleComponent activeModule: modules.find(module => module.condition) ?? modules[0] ?? null
 
     implicitWidth: content.implicitWidth
 
@@ -39,14 +36,15 @@ BarModule {
     }
 
     Component.onCompleted: updateModule()
-    onModuleChanged: updateModule()
+    onActiveModuleChanged: updateModule()
     function updateModule() {
         current.z = 1;
         current.scale = 0;
         current.opacity = 0;
 
+        next.animateContentScale = root.activeModule.animateContentScale;
         next.sourceComponent = null;
-        next.sourceComponent = root.module;
+        next.sourceComponent = root.activeModule.component;
         next.z = 2;
         next.scale = 1;
         next.opacity = 1;
@@ -57,9 +55,15 @@ BarModule {
     CustomNumberBehavior on x {}
 
     component ModuleLoader: Loader {
+        id: loader
+
+        property bool animateContentScale: true
+
         anchors.verticalCenter: parent.verticalCenter
 
-        CustomNumberBehavior on scale {}
+        CustomNumberBehavior on scale {
+            enabled: loader.animateContentScale
+        }
         CustomNumberBehavior on opacity {}
     }
 }

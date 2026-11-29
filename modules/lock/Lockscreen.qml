@@ -24,8 +24,6 @@ Item {
         id: passwordDotModel
     }
 
-    LockWallpaper {}
-
     PamContext {
         id: pam
 
