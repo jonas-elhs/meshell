@@ -79,7 +79,7 @@ PanelWindow {
                 condition: ShellState.locked
                 animateContentScale: false
 
-                Locked {
+                LockBackground {
                     styled: false
                     screen: root.screen
                     centerBarModule: center
