@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell.Hyprland
 import qs.io
@@ -33,12 +35,12 @@ BarModule {
             radius: width / 2
 
             TapHandler {
-                margin: 5
+                margin: root.spacing / 2
                 onTapped: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${workspace.workspaceId} })`)
             }
             HoverHandler {
                 id: hover
-                margin: 5
+                margin: root.spacing / 2
             }
 
             CustomColorBehavior on color {}
