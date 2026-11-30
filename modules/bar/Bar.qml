@@ -76,7 +76,7 @@ PanelWindow {
             }
             MultiModuleComponent {
                 condition: ShellState.locked
-                animateContentScale: false
+                animateContent: false
 
                 LockBackground {
                     styled: false

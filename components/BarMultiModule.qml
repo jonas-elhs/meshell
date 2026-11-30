@@ -23,7 +23,7 @@ BarModule {
         currentLoader.scale = 0;
         currentLoader.opacity = 0;
 
-        nextLoader.animateContentScale = root.activeModule.animateContentScale;
+        nextLoader.animateContent = root.activeModule.animateContent;
         nextLoader.sourceComponent = null;
         nextLoader.sourceComponent = root.activeModule.component;
         nextLoader.z = 2;
@@ -55,13 +55,15 @@ BarModule {
     component ModuleLoader: Loader {
         id: loader
 
-        property bool animateContentScale: true
+        property bool animateContent: true
 
         anchors.verticalCenter: parent.verticalCenter
 
         CustomNumberBehavior on scale {
-            enabled: loader.animateContentScale
+            enabled: loader.animateContent
         }
-        CustomNumberBehavior on opacity {}
+        CustomNumberBehavior on opacity {
+            enabled: loader.animateContent
+        }
     }
 }
