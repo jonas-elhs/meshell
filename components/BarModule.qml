@@ -25,8 +25,6 @@ FocusScope {
 
         color: root.styled ? Color.transparent(Config.backgroundColor, 0.01) : "transparent"
         radius: root.borderRadius
-        borderWidth: root.styled ? Config.borderWidth : 0
-        borderColor: hover.hovered || root.activeFocus ? Config.accentColor : Config.inactiveColor
         anchors.fill: parent
 
         CustomColorBehavior on borderColor {}
