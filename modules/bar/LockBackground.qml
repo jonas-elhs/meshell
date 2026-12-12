@@ -17,6 +17,7 @@ BarModule {
     Component.onCompleted: {
         mask.width = root.width;
         mask.height = root.height;
+        image.opacity = 1;
         wrapper.x = -root.leftMargin;
     }
 
@@ -29,16 +30,22 @@ BarModule {
         ClippingRectangle {
             id: mask
 
+            color: "transparent"
             width: ShellState.barWidth
             anchors.verticalCenter: parent.verticalCenter
 
             Image {
+                id: image
+
                 y: -mask.y
                 x: -mask.x
                 width: root.width
                 height: root.height
                 source: ShellState.wallpaperPath
+                opacity: 0
                 fillMode: Image.PreserveAspectCrop
+
+                CustomNumberBehavior on opacity {}
             }
 
             CustomNumberBehavior on width {}
