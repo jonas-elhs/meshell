@@ -17,7 +17,7 @@ FocusScope {
 
     x: root.leftMargin
     opacity: ShellState.locked && !showWhenLocked ? 0 : 1
-    implicitWidth: ShellState.barWidth
+    implicitWidth: Config.barWidth
     implicitHeight: content.implicitHeight
 
     Squircle {

@@ -10,7 +10,7 @@ PanelWindow {
     mask: Region {}
     color: "transparent"
     margins.left: Config.spacing
-    implicitWidth: ShellState.barWidth
+    implicitWidth: Config.barWidth
     anchors {
         top: true
         left: true

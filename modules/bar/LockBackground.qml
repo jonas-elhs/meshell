@@ -31,7 +31,7 @@ BarModule {
             id: mask
 
             color: "transparent"
-            width: ShellState.barWidth
+            width: Config.barWidth
             anchors.verticalCenter: parent.verticalCenter
 
             Image {

@@ -4,6 +4,7 @@ import Quickshell
 
 Singleton {
     property int spacing: 20
+    property int barWidth: 40
     property int borderWidth: 2
     property int borderRadius: 20
 
