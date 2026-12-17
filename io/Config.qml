@@ -13,5 +13,5 @@ Singleton {
     property string backgroundColor: "#242933"
     property string foregroundColor: "#C0C8D8"
 
-    property string font: "Maple Mono"
+    property string font: "SF Pro"
 }

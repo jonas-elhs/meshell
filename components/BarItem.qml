@@ -50,7 +50,9 @@ Item {
             text: root.text
             color: Config.foregroundColor
             font.family: Config.font
+            font.weight: Font.Medium
             font.pointSize: 13
+            horizontalAlignment: Text.AlignHCenter
             anchors.horizontalCenter: parent.horizontalCenter
         }
     }
