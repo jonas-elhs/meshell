@@ -22,26 +22,22 @@ layout(std140, binding = 0) uniform buf {
 void main()
 {
   vec2 halfSize = size * 0.5;
-
-  float r = clamp(radius, 0.0, min(halfSize.x, halfSize.y));
-  float p = clamp(roundingPower, 1.0, 10.0);
+  float power = clamp(roundingPower, 1.0, 10.0);
 
   // Centered coordinates
   vec2 pos = abs((qt_TexCoord0 - 0.5) * size);
-  vec2 q = pos - halfSize + r;
+  vec2 q = pos - halfSize + radius;
 
   // Signed distance approximation
   vec2 corner = max(q, 0.0);
-
-  float sum = pow(corner.x, p) + pow(corner.y, p);
-  float d = pow(sum, 1.0 / p);
-
-  float dist = d + min(max(q.x, q.y), 0.0) - r;
+  float sum = pow(corner.x, power) + pow(corner.y, power);
+  float d = pow(sum, 1.0 / power);
+  float dist = d + min(max(q.x, q.y), 0.0) - radius;
 
   // Gradient correction for Euclidean distance
   if (q.x > 0.0 && q.y > 0.0 && d > 0.0001) {
-      vec2 gradient = pow(corner, vec2(p - 1.0))
-                    / pow(d, p - 1.0);
+      vec2 gradient = pow(corner, vec2(power - 1.0))
+                    / pow(d, power - 1.0);
 
       float gradientLength = length(gradient);
       dist /= max(gradientLength, 0.0001);
@@ -58,6 +54,5 @@ void main()
   // Color composition
   vec4 finalColor = mix(color, borderColor, border);
   float alpha = coverage * finalColor.a * qt_Opacity;
-
   fragColor = vec4(finalColor.rgb * alpha, alpha);
 }
