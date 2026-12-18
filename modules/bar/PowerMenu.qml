@@ -9,6 +9,10 @@ BarModule {
     id: root
 
     Component.onCompleted: shutdown.forceActiveFocus()
+    Keys.onEscapePressed: event => {
+        ShellState.showPowerMenu = false;
+        event.accepted = true;
+    }
 
     implicitWidth: 120
 
@@ -73,16 +77,8 @@ BarModule {
         onClicked: trigger()
         focusable: true
 
-        Keys.onEnterPressed: event => {
-            trigger();
-            event.accepted = true;
-        }
         Keys.onReturnPressed: event => {
             trigger();
-            event.accepted = true;
-        }
-        Keys.onEscapePressed: event => {
-            ShellState.showPowerMenu = false;
             event.accepted = true;
         }
         Keys.onPressed: event => {
