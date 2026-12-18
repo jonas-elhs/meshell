@@ -36,9 +36,12 @@ PanelWindow {
     }
 
     HyprlandFocusGrab {
-        active: ShellState.showPowerMenu
+        active: ShellState.showLauncher || ShellState.showPowerMenu
         windows: [root]
-        onCleared: ShellState.showPowerMenu = false
+        onCleared: {
+            ShellState.showLauncher = false;
+            ShellState.showPowerMenu = false;
+        }
     }
 
     Item {
@@ -64,6 +67,12 @@ PanelWindow {
 
             MultiModuleComponent {
                 Workspaces {
+                    styled: false
+                }
+            }
+            MultiModuleComponent {
+                condition: ShellState.showLauncher
+                Launcher {
                     styled: false
                 }
             }

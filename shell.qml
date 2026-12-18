@@ -25,12 +25,21 @@ ShellRoot {
         function lock() {
             ShellState.locked = true;
         }
+        function launcher() {
+            ShellState.showLauncher = !ShellState.showLauncher;
+        }
     }
     GlobalShortcut {
         appid: "meshell"
         name: "powerMenu"
         description: "Toggle power menu"
         onPressed: ipc.powerMenu()
+    }
+    GlobalShortcut {
+        appid: "meshell"
+        name: "launcher"
+        description: "App Launcher"
+        onPressed: ipc.launcher()
     }
     GlobalShortcut {
         appid: "meshell"
