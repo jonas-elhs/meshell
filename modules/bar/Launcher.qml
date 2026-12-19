@@ -13,8 +13,6 @@ BarModule {
 
     Component.onCompleted: search.forceActiveFocus()
 
-    property var apps: DesktopEntries.applications.values.filter(app => app.name.toLowerCase().includes(search.text.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name))
-
     function launch(app) {
         app.execute();
         ShellState.showLauncher = false;
@@ -39,8 +37,8 @@ BarModule {
             radius: Config.borderRadius - search.anchors.margins
         }
         onAccepted: {
-            if (root.apps.length > 0)
-                root.launch(root.apps[list.currentIndex]);
+            if (list.model.length > 0)
+                root.launch(list.model[list.currentIndex]);
         }
 
         Keys.onEscapePressed: ShellState.showLauncher = false
@@ -65,14 +63,14 @@ BarModule {
         }
         height: 400
         clip: true
-        model: root.apps
+        model: DesktopEntries.applications.values.filter(app => app.name.toLowerCase().includes(search.text.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name))
         focus: true
         keyNavigationWraps: true
 
         delegate: Rectangle {
             id: delegate
 
-            required property var modelData
+            required property DesktopEntry modelData
             required property int index
 
             height: 40
