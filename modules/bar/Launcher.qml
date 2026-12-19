@@ -26,7 +26,7 @@ BarModule {
         padding: Config.spacing / 2
         font.family: Config.font
         font.weight: Font.Medium
-        font.pointSize: 13
+        font.pointSize: 15
         onTextChanged: list.currentIndex = 0
         anchors {
             left: parent.left
