@@ -57,38 +57,47 @@ BarModule {
     ListView {
         id: list
 
-        anchors {
-            left: parent.left
-            right: parent.right
-            margins: Config.spacing
-        }
-        height: 500
         clip: true
         model: DesktopEntries.applications.values.filter(app => app.name.toLowerCase().includes(search.text.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name))
         focus: true
+        height: 500
         keyNavigationWraps: true
+        anchors {
+            left: parent.left
+            right: parent.right
+            margins: Config.spacing / 2
+        }
 
-        delegate: Rectangle {
+        delegate: Squircle {
             id: delegate
 
             required property DesktopEntry modelData
             required property int index
 
-            height: 40
+            borderWidth: 2
+            borderColor: ListView.isCurrentItem ? Color.transparent(Config.accentColor, 1.0) : Color.transparent(Config.accentColor, 0.0)
             width: ListView.view.width
-            color: ListView.isCurrentItem ? "red" : "transparent"
+            radius: Config.borderRadius - list.anchors.margins
+            height: 50
 
             Row {
                 spacing: Config.spacing / 2
-                anchors.verticalCenter: parent.verticalCenter
+                anchors {
+                    left: parent.left
+                    leftMargin: Config.spacing / 2
+                    verticalCenter: parent.verticalCenter
+                }
 
                 IconImage {
                     implicitSize: 28
                     source: Quickshell.iconPath(delegate.modelData.icon, "application-x-executable")
                 }
+
                 Text {
                     text: delegate.modelData.name
-                    color: "white"
+                    color: Config.foregroundColor
+                    font.family: Config.font
+                    font.pointSize: 15
                     anchors.verticalCenter: parent.verticalCenter
                 }
             }
@@ -104,6 +113,8 @@ BarModule {
                     root.launch(delegate.modelData);
                 }
             }
+
+            CustomColorBehavior on borderColor {}
         }
     }
 }
