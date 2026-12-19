@@ -18,6 +18,7 @@ ShellRoot {
 
         function powerMenu() {
             ShellState.showPowerMenu = !ShellState.showPowerMenu;
+            ShellState.showLauncher = false;
         }
         function wallpaper(path: string) {
             ShellState.wallpaperPath = path;
@@ -27,6 +28,7 @@ ShellRoot {
         }
         function launcher() {
             ShellState.showLauncher = !ShellState.showLauncher;
+            ShellState.showPowerMenu = false;
         }
     }
     GlobalShortcut {
