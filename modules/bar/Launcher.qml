@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import Quickshell
+import Quickshell.Widgets
 import qs.io
 import qs.components
 
@@ -77,10 +78,19 @@ BarModule {
             width: ListView.view.width
             color: ListView.isCurrentItem ? "red" : "transparent"
 
-            Text {
-                text: delegate.modelData.name
+            Row {
+                spacing: Config.spacing / 2
                 anchors.verticalCenter: parent.verticalCenter
-                color: "white"
+
+                IconImage {
+                    implicitSize: 28
+                    source: Quickshell.iconPath(delegate.modelData.icon, "application-x-executable")
+                }
+                Text {
+                    text: delegate.modelData.name
+                    color: "white"
+                    anchors.verticalCenter: parent.verticalCenter
+                }
             }
 
             HoverHandler {
