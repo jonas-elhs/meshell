@@ -23,6 +23,26 @@ BarModule {
     TextField {
         id: search
 
+        color: Config.foregroundColor
+        padding: Config.spacing / 2
+        font.family: Config.font
+        font.weight: Font.Medium
+        font.pointSize: 13
+        onTextChanged: list.currentIndex = 0
+        anchors {
+            left: parent.left
+            right: parent.right
+            margins: Config.spacing / 2
+        }
+        background: Squircle {
+            color: Config.backgroundColor
+            radius: Config.borderRadius - search.anchors.margins
+        }
+        onAccepted: {
+            if (root.apps.length > 0)
+                root.launch(root.apps[list.currentIndex]);
+        }
+
         Keys.onEscapePressed: ShellState.showLauncher = false
         Keys.onPressed: event => {
             if ((event.modifiers & Qt.ControlModifier) && event.key == Qt.Key_J) {
@@ -32,15 +52,6 @@ BarModule {
                 list.decrementCurrentIndex();
                 event.accepted = true;
             }
-        }
-        onTextChanged: list.currentIndex = 0
-        onAccepted: if (root.apps.length > 0)
-            root.launch(root.apps[list.currentIndex])
-
-        anchors {
-            left: parent.left
-            right: parent.right
-            margins: Config.spacing
         }
     }
 
