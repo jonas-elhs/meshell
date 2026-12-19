@@ -9,7 +9,7 @@ import qs.components
 BarModule {
     id: root
 
-    implicitWidth: 300
+    implicitWidth: 450
 
     Component.onCompleted: search.forceActiveFocus()
 
@@ -61,7 +61,7 @@ BarModule {
             right: parent.right
             margins: Config.spacing
         }
-        height: 400
+        height: 500
         clip: true
         model: DesktopEntries.applications.values.filter(app => app.name.toLowerCase().includes(search.text.toLowerCase())).sort((a, b) => a.name.localeCompare(b.name))
         focus: true
