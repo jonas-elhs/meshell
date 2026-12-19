@@ -19,37 +19,59 @@ BarModule {
         ShellState.showLauncher = false;
     }
 
-    TextField {
-        id: search
-
-        color: Config.foregroundColor
-        padding: Config.spacing / 2
-        font.family: Config.font
-        font.weight: Font.Medium
-        font.pointSize: 15
-        onTextChanged: list.currentIndex = 0
+    Squircle {
+        color: Config.backgroundColor
+        radius: Config.borderRadius - search.anchors.margins
+        implicitHeight: search.height
         anchors {
             left: parent.left
             right: parent.right
             margins: Config.spacing / 2
         }
-        background: Squircle {
-            color: Config.backgroundColor
-            radius: Config.borderRadius - search.anchors.margins
-        }
-        onAccepted: {
-            if (list.model.length > 0)
-                root.launch(list.model[list.currentIndex]);
+
+        MaterialIcon {
+            id: searchIcon
+
+            icon: "search"
+            color: Config.foregroundColor
+            weight: 600
+            font.pointSize: 15
+            anchors {
+                left: parent.left
+                leftMargin: Config.spacing / 2
+                verticalCenter: parent.verticalCenter
+            }
         }
 
-        Keys.onEscapePressed: ShellState.showLauncher = false
-        Keys.onPressed: event => {
-            if ((event.modifiers & Qt.ControlModifier) && event.key == Qt.Key_J) {
-                list.incrementCurrentIndex();
-                event.accepted = true;
-            } else if ((event.modifiers & Qt.ControlModifier) && event.key == Qt.Key_K) {
-                list.decrementCurrentIndex();
-                event.accepted = true;
+        TextField {
+            id: search
+
+            color: Config.foregroundColor
+            padding: Config.spacing / 2
+            background: Item {}
+            font.family: Config.font
+            font.weight: Font.Medium
+            font.pointSize: 15
+            onTextChanged: list.currentIndex = 0
+            anchors {
+                left: searchIcon.right
+                right: parent.right
+                verticalCenter: parent.verticalCenter
+            }
+            onAccepted: {
+                if (list.model.length > 0)
+                    root.launch(list.model[list.currentIndex]);
+            }
+
+            Keys.onEscapePressed: ShellState.showLauncher = false
+            Keys.onPressed: event => {
+                if ((event.modifiers & Qt.ControlModifier) && event.key == Qt.Key_J) {
+                    list.incrementCurrentIndex();
+                    event.accepted = true;
+                } else if ((event.modifiers & Qt.ControlModifier) && event.key == Qt.Key_K) {
+                    list.decrementCurrentIndex();
+                    event.accepted = true;
+                }
             }
         }
     }
